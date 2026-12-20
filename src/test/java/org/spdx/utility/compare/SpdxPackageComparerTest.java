@@ -1339,4 +1339,35 @@ public class SpdxPackageComparerTest extends TestCase {
 		assertEquals(0, result.size());
 		
 	}
+
+	public void testGetUniqueExternalRefsB() throws SpdxCompareException, InvalidSPDXAnalysisException {
+		ExternalRef[] externalRefA = new ExternalRef[TEST_REFERENCES.length-1];
+		for (int i = 0; i < TEST_REFERENCES.length-1; i++) {
+			externalRefA[i] = TEST_REFERENCES[i];
+		}
+		SpdxPackage pkgA = createPackage(DOCA, NAMEA, COMMENTA, ANNOTATIONSA1,
+				RELATIONSHIPSA1, LICENSE_CONCLUDEDA, LICENSE_INFO_FROM_FILESA,
+				COPYRIGHTA, LICENSE_COMMENTA, LICENSE_DECLAREDA, CHECKSUMSA,
+				DESCRIPTIONA, DOWNLOADA, FILESA, HOMEPAGEA, ORIGINATORA,
+				PACKAGE_FILENAMEA, VERIFICATION_CODEA, SOURCEINFOA,
+				SUMMARYA, SUPPLIERA, VERSIONINFOA, true,
+				new HashSet<ExternalRef>(Arrays.asList(externalRefA)), CHECKSUM1);
+		SpdxPackage pkgB = createPackage(DOCB, NAMEA, COMMENTA, ANNOTATIONSA1,
+				RELATIONSHIPSA1, LICENSE_CONCLUDEDB, LICENSE_INFO_FROM_FILESB,
+				COPYRIGHTA, LICENSE_COMMENTA, LICENSE_DECLAREDB, CHECKSUMSA,
+				DESCRIPTIONA, DOWNLOADA, FILESA, HOMEPAGEA, ORIGINATORA,
+				PACKAGE_FILENAMEA, VERIFICATION_CODEA, SOURCEINFOA,
+				SUMMARYA, SUPPLIERA, VERSIONINFOA, true,
+				new HashSet<ExternalRef>(Arrays.asList(TEST_REFERENCES)), CHECKSUM1);
+		SpdxPackageComparer pc = new SpdxPackageComparer(LICENSE_XLATION_MAP);
+		pc.addDocumentPackage(DOCA, pkgA);
+		pc.addDocumentPackage(DOCB, pkgB);
+		assertTrue(pc.isDifferenceFound());
+		assertFalse(pc.isExternalRefsEquals());
+		List<ExternalRef> result = pc.getUniqueExternalRefs(DOCA, DOCB);
+		assertEquals(0, result.size());
+		result = pc.getUniqueExternalRefs(DOCB, DOCA);
+		assertEquals(1, result.size());
+		assertTrue(TEST_REFERENCES[TEST_REFERENCES.length-1].equivalent(result.get(0)));
+	}
 }
