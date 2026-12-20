@@ -273,7 +273,7 @@ public class SpdxFileComparer extends SpdxItemComparer {
 					fileA.getLicenseConcluded().equals(fileB.getLicenseConcluded()),
 					licenseInfoInFilesEquals, uniqueLicenseInfoInFilesA, uniqueLicenseInfoInFilesB,					
 					checksumsEquals, uniqueChecksumsA, uniqueChecksumsB, 				
-					relationshipsEquals, uniqueRelationshipB, uniqueRelationshipB,
+					relationshipsEquals, uniqueRelationshipA, uniqueRelationshipB,
 					annotationsEquals, uniqueAnnotationsA, uniqueAnnotationsB);
 		} catch (InvalidSPDXAnalysisException e) {
 			throw (new SpdxCompareException("Error reading SPDX file properties: "+e.getMessage(),e));
