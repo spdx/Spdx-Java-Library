@@ -279,7 +279,7 @@ public class SpdxPackageComparer extends SpdxItemComparer {
                     this.externalRefsEquals = false;
                     this.differenceFound = true;
                 }
-                uniqueExternalRefs.put(entry.getKey(), docUniqueExternalRefs);
+                docUniqueExternalRefs.put(entry.getKey(), uniqueRefs);
                 Map<SpdxDocument, List<ExternalRef>> compareUniqueRefs = this.uniqueExternalRefs.computeIfAbsent(entry.getKey(), k -> new HashMap<>());
                 uniqueRefs = findUniqueExternalRefs(compareExternalRefs, externalRefs);
                 if (!uniqueRefs.isEmpty()) {
