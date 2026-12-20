@@ -33,10 +33,13 @@ import org.spdx.library.LicenseInfoFactory;
 import org.spdx.library.ModelCopyManager;
 import org.spdx.library.SpdxModelFactory;
 import org.spdx.library.model.v2.Checksum;
+import org.spdx.library.model.v2.GenericSpdxElement;
+import org.spdx.library.model.v2.Relationship;
 import org.spdx.library.model.v2.SpdxDocument;
 import org.spdx.library.model.v2.SpdxFile;
 import org.spdx.library.model.v2.enumerations.ChecksumAlgorithm;
 import org.spdx.library.model.v2.enumerations.FileType;
+import org.spdx.library.model.v2.enumerations.RelationshipType;
 import org.spdx.library.model.v2.license.AnyLicenseInfo;
 import org.spdx.library.model.v2.license.InvalidLicenseStringException;
 import org.spdx.library.model.v2.license.License;
@@ -915,6 +918,43 @@ public class SpdxFileComparerTest extends TestCase {
 		SpdxFileDifference diff = fc.getFileDifference(DOCA, DOCB);
 		assertFalse(diff.isTypeEqual());
 		//Note - each of the individual fields is tested in their respective unit tests
+	}
+
+	public void testGetFileDifferenceUniqueRelationships() throws SpdxCompareException, InvalidLicenseStringException, InvalidSPDXAnalysisException {
+		String fileName = "a/b/c/name.txt";
+		String sha1 = "027bf72bf99b7e471f1a27989667a903658652bb";
+		AnyLicenseInfo lic = LicenseInfoFactory.parseSPDXLicenseStringCompatV2(STD_LIC_ID_CC0);
+		Collection<AnyLicenseInfo> seen = new HashSet<>(Arrays.asList(new AnyLicenseInfo[] {
+				LicenseInfoFactory.parseSPDXLicenseStringCompatV2(STD_LIC_ID_MPL11)
+		}));
+		GenericSpdxElement targetA = new GenericSpdxElement(modelStore, DOCA.getDocumentUri(), "SPDXRef-TargetA", copyManager, true);
+		targetA.setName("targetA");
+		GenericSpdxElement targetB = new GenericSpdxElement(modelStore, DOCB.getDocumentUri(), "SPDXRef-TargetB", copyManager, true);
+		targetB.setName("targetB");
+		Relationship relA = DOCA.createRelationship(targetA, RelationshipType.GENERATED_FROM, "only in A");
+		Relationship relB = DOCB.createRelationship(targetB, RelationshipType.DEPENDS_ON, "only in B");
+
+		SpdxFile fileA = DOCA.createSpdxFile("SPDXRef-A", fileName, lic, seen, "Copyright",
+				DOCA.createChecksum(ChecksumAlgorithm.SHA1, sha1))
+				.setFileTypes(new HashSet<>(Arrays.asList(new FileType[] {FileType.SOURCE})))
+				.addRelationship(relA)
+				.build();
+		SpdxFile fileB = DOCB.createSpdxFile("SPDXRef-B", fileName, lic, seen, "Copyright",
+				DOCB.createChecksum(ChecksumAlgorithm.SHA1, sha1))
+				.setFileTypes(new HashSet<>(Arrays.asList(new FileType[] {FileType.SOURCE})))
+				.addRelationship(relB)
+				.build();
+
+		SpdxFileComparer fc = new SpdxFileComparer(LICENSE_XLATION);
+		fc.addDocumentFile(DOCA, fileA);
+		fc.addDocumentFile(DOCB, fileB);
+		assertFalse(fc.isRelationshipsEquals());
+		SpdxFileDifference diff = fc.getFileDifference(DOCA, DOCB);
+		assertFalse(diff.isRelationshipsEquals());
+		assertEquals(1, diff.getUniqueRelationshipA().size());
+		assertEquals(RelationshipType.GENERATED_FROM, diff.getUniqueRelationshipA().get(0).getRelationshipType());
+		assertEquals(1, diff.getUniqueRelationshipB().size());
+		assertEquals(RelationshipType.DEPENDS_ON, diff.getUniqueRelationshipB().get(0).getRelationshipType());
 	}
 
 }
