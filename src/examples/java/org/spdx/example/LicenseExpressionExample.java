@@ -47,8 +47,8 @@ public class LicenseExpressionExample {
      * Parse a license expression string into an SPDX license model object
      * @param licenseExpression SPDX license expression (e.g. "MIT OR Apache-2.0")
      * @return the parsed license
-     * @throws InvalidLicenseStringException if the license string can not be parsed
-     * @throws InvalidSPDXAnalysisException on errors creating the license objects
+     * @throws InvalidSPDXAnalysisException if the license string can not be parsed (thrown as the subclass
+     * {@link InvalidLicenseStringException}) or on errors creating the license objects
      */
     public static AnyLicenseInfo parseLicenseExpression(String licenseExpression) throws InvalidSPDXAnalysisException {
         // Before executing any of the model class methods, the model versions need to be initialized

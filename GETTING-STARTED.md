@@ -26,6 +26,8 @@ and the SPDX spec version 2 license models.  SPDX spec version to methods end in
 
 See the [LicenseExpressionExample.java](src/examples/java/org/spdx/example/LicenseExpressionExample.java) file for the complete code example.
 
+`SpdxModelFactory.init()` must be called before using these methods (see [Initialization](#initialization) below).
+
 To parse a license expression, call `parseSPDXLicenseString`:
 
 ```java
