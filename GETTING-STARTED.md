@@ -24,6 +24,42 @@ SPDX license expressions, creation, and comparison of SPDX licenses.
 The `LicenseInfoFactory` will initialize the library and work with both the SPDX spec version 3
 and the SPDX spec version 2 license models.  SPDX spec version to methods end in `CompatV2`.
 
+See the [LicenseExpressionExample.java](src/examples/java/org/spdx/example/LicenseExpressionExample.java) file for the complete code example.
+
+To parse a license expression, call `parseSPDXLicenseString`:
+
+```java
+AnyLicenseInfo license = LicenseInfoFactory.parseSPDXLicenseString("Apache-2.0 OR (MIT AND GPL-2.0-only WITH Classpath-exception-2.0)");
+```
+
+The result is a tree of license objects: `AND` and `OR` become `ConjunctiveLicenseSet` and `DisjunctiveLicenseSet`,
+`WITH` becomes a `WithAdditionOperator`, `+` becomes an `OrLaterOperator`, SPDX listed license IDs become `ListedLicense`
+objects and `LicenseRef-` IDs become `CustomLicense` objects.
+
+Parsing errors do not throw an exception.  An `InvalidLicenseExpression` is returned instead, with a message describing the error:
+
+```java
+if (license instanceof InvalidLicenseExpression) {
+    throw new InvalidLicenseStringException(((InvalidLicenseExpression) license).getMessage());
+}
+```
+
+The SPDX license list can be queried through the same class:
+
+```java
+if (LicenseInfoFactory.isSpdxListedLicenseId("Apache-2.0")) {
+    ListedLicense listedLicense = LicenseInfoFactory.getListedLicenseById("Apache-2.0");
+    String name = listedLicense.getName().orElse(null); // "Apache License 2.0"
+}
+```
+
+To check whether two parsed licenses are equivalent, use `LicenseCompareHelper.isLicenseEqual`.
+It ignores the order of members in license sets, so `MIT AND Apache-2.0` is equal to `Apache-2.0 AND MIT`:
+
+```java
+boolean equivalent = LicenseCompareHelper.isLicenseEqual(licenseA, licenseB, new HashMap<>());
+```
+
 ## Initialization
 
 Before executing any of the model class methods, the model versions need to be initialized.  This is done by calling:
@@ -172,3 +208,27 @@ We now need to add the required fields to make this a valid SPDX document:
 
 Similar to SPDX spec version 3, the create methods in the SPDX spec version 2 objects will copy the
 model store, copy manager, and document uri to the newly created objects.
+
+### Comparing SPDX Documents
+
+See the [SpdxCompareExample.java](src/examples/java/org/spdx/example/SpdxCompareExample.java) file for the complete code example.
+
+The `org.spdx.utility.compare.SpdxComparer` compares two or more SPDX spec version 2 documents:
+
+```java
+SpdxComparer comparer = new SpdxComparer();
+comparer.compare(documentA, documentB);
+```
+
+Documents are referenced by their index in the order they were passed to `compare`.
+`isDifferenceFound()` is true if any difference was found, and there are methods to check and list the differences
+for each part of the document.  For example, files are matched by file name:
+
+```java
+if (comparer.isDifferenceFound()) {
+    // files present in both documents with different properties
+    List<SpdxFileDifference> fileDifferences = comparer.getFileDifferences(0, 1);
+    // files only present in document 0
+    List<SpdxFile> uniqueFiles = comparer.getUniqueFiles(0, 1);
+}
+```
