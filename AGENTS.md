@@ -40,6 +40,7 @@ SPDX 3 JSON-LD serializes a knowledge graph, not a plain JSON tree:
 ## Coding, testing, and documentation conventions
 
 - **License headers:** New Java files shall include the Apache-2.0 SPDX header matching `src/main/java` (`SPDX-FileCopyrightText`, `SPDX-FileType: SOURCE`, `SPDX-License-Identifier: Apache-2.0`).
+- **Standard library and existing dependencies:** Code should use Java 8 standard library APIs and existing project dependencies (`spdx-java-core`, `commons-lang3`, `gson`, `jsoup`, `slf4j-api`) before implementing custom utilities, and shall not add new Maven dependencies unless explicitly requested.
 - **Javadoc and nullability:** Javadoc shall pass `doclint=all,-missing` (valid HTML, accurate `@param`/`@return`/`@throws`). `javax.annotation.Nullable` (`jsr305`) should be used where appropriate.
 - **Documentation style:** Documentation shall use ISO verbal forms (`shall` / `shall not`, `should` / `should not`, `may` / `need not`, `can` / `cannot`) and sentence case for headings.
 - **Thread safety and scope:** Concurrent store access shall use `enterCriticalSection` / `leaveCriticalSection`. Changes shall not touch unrelated files, `resources/stdlicenses/`, or `TestFiles/` unless required.
