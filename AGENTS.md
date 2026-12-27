@@ -23,7 +23,7 @@ Spdx-Java-Library is a foundational Java library for processing and validating *
 
 1. **SPDX 2 JSON Validation:** Any SPDX 2 JSON output produced or affected by changes must pass validation against the official **SPDX 2 JSON Schema**.
 2. **SPDX 3 JSON / JSON-LD Validation:** Any SPDX 3 JSON/JSON-LD output produced or affected by changes must pass validation against **both** the official **SPDX 3 SHACL** shapes and the official **SPDX 3 JSON Schema**.
-3. **Strict Case Sensitivity:** Values, identifiers, enums, property names, and URLs/URIs must strictly preserve and enforce the exact casing defined in the SPDX specification. Do not normalize, lowercase, uppercase, or perform case-insensitive comparisons unless explicitly mandated by the specific SPDX spec clause.
+3. **Strict Case Sensitivity:** Values, identifiers, enums, property names, and URLs/URIs must strictly preserve and enforce the exact casing defined in the SPDX specification. Do not normalize, lowercase, uppercase, or perform case-insensitive comparisons unless explicitly mandated by the specific SPDX spec clause. When unsure whether a field is case-sensitive, treat it as case-sensitive and ask.
 4. **Spec Clause Traceability:** When implementing, modifying, or validating spec-defined behavior, cite the **specific clause or section** of the relevant SPDX specification (including spec version, e.g., SPDX 2.3 or SPDX 3.0.1) in code comments or Javadoc.
 5. **When Unsure About the Spec:** Do **not** guess or invent an interpretation. Ask the human operator and make sure they understand what the change does and how it aligns with the spec before proceeding.
    - If the human operator cannot reliably answer, point them to the relevant primary sources with links:
@@ -74,6 +74,7 @@ mvn --batch-mode compile com.github.spotbugs:spotbugs-maven-plugin:spotbugs
 ## Contribution & Review Policy
 
 - Follow [CONTRIBUTING.md](CONTRIBUTING.md), including its **AI usage policy**: AI-generated changes must be reviewed and verified by a human for correctness, spec compliance, security, and performance.
+- **Branch Names:** Use a meaningful, descriptive branch name without prefixes (e.g., no `feat/`, `fix/`, `chore/`).
 - **Commit Messages & DCO:** Keep commit messages easy to review and follow — concise, yet without skipping important differentiating details (e.g., why this change differs from alternatives or what edge case it fixes). Always include a `Signed-off-by:` trailer at the bottom for DCO (`git commit -s`).
 - Note that changes targeting a future SPDX specification version belong on the corresponding `spec/X.X` branch rather than `master`.
 
