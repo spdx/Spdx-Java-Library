@@ -38,9 +38,6 @@ import org.spdx.utility.compare.SpdxComparer;
 
 /**
  * Example which compares two SPDX spec version 2 documents using the {@link SpdxComparer}
- * <p>
- * NOTE: Snippets from this file are used in the GETTING_STARTED.md file - any changes to this file
- * should update the GETTING_STARTED.md file
  */
 public class SpdxCompareExample {
 
