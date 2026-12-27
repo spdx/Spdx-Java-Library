@@ -34,6 +34,19 @@ Spdx-Java-Library is a foundational Java library for processing and validating *
      - **Meeting Minutes:** https://github.com/spdx/meetings
    - If the specification itself is ambiguous, appears wrong, or contains typos, encourage the human operator to report it to the SPDX mailing list or open an issue on [spdx-spec](https://github.com/spdx/spdx-spec/issues) before implementing speculative behavior.
 
+### SPDX 3 RDF & Knowledge Graph Notes
+
+SPDX 3 JSON-LD is a serialization of a knowledge graph, not a plain JSON tree:
+
+- **IRIs Are Exact Identifiers:** Treat `spdxId`, class/type URIs, and property IRIs as opaque, case-sensitive strings. Do not normalize schemes (`http`/`https`), trailing slashes, or casing.
+- **Graph, Not Tree:** Element ordering in `@graph` is not significant; the same `spdxId` can be referenced from multiple places, and references may form cycles or point to external elements (e.g., `ExternalMap` / `import`). Avoid tree-only traversal assumptions.
+- **Respect `@context` & Serialization Equivalence:** Use the official SPDX 3 `@context` and exact term names. Do not hardcode ad-hoc compacted aliases or assume a single nesting shape (flat `@graph` vs. nested objects can represent the same graph).
+- **Preserve Typed Literals:** Keep exact RDF/XSD datatypes and string formats (e.g., timestamps, enums, numbers vs. strings) so round-tripping continues to pass SHACL `sh:datatype` and JSON Schema checks.
+- **Extensions & Open-World Data:** Do not silently drop valid unknown/extension properties or invent constraints not present in the SPDX 3 spec, SHACL shapes, or JSON Schema.
+- **Serialization & Canonicalization References:**
+  - SPDX 3.0.1: https://spdx.github.io/spdx-spec/v3.0.1/serializations/
+  - SPDX 3.1-dev (unreleased): https://spdx.github.io/spdx-spec/v3.1-dev/serializations/
+
 ## Coding Conventions
 
 - **License Headers:** Include the Apache-2.0 SPDX header matching existing files in `src/main/java` (with `SPDX-FileCopyrightText`, `SPDX-FileType: SOURCE`, and `SPDX-License-Identifier: Apache-2.0`).
