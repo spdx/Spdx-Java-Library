@@ -24,6 +24,10 @@ SPDX license expressions, creation, and comparison of SPDX licenses.
 The `LicenseInfoFactory` will initialize the library and work with both the SPDX spec version 3
 and the SPDX spec version 2 license models.  SPDX spec version to methods end in `CompatV2`.
 
+See the [LicenseExpressionExample.java](src/examples/java/org/spdx/example/LicenseExpressionExample.java) file for code examples.
+
+`SpdxModelFactory.init()` must be called before using these methods (see [Initialization](#initialization) below).
+
 ## Initialization
 
 Before executing any of the model class methods, the model versions need to be initialized.  This is done by calling:
@@ -172,3 +176,9 @@ We now need to add the required fields to make this a valid SPDX document:
 
 Similar to SPDX spec version 3, the create methods in the SPDX spec version 2 objects will copy the
 model store, copy manager, and document uri to the newly created objects.
+
+### Comparing SPDX Documents
+
+See the [SpdxCompareExample.java](src/examples/java/org/spdx/example/SpdxCompareExample.java) file for code examples.
+
+The `org.spdx.utility.compare.SpdxComparer` compares two or more SPDX spec version 2 documents and reports the differences between them.
