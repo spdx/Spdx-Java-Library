@@ -39,3 +39,7 @@ assistive supplements, not replacements for human judgment.
 - **Verification:**
   All AI-generated suggestions must be manually verified for security,
   performance, and project alignment.
+- **Interaction:**
+  This repository does not accept automated opening of PRs or issues, or
+  automated comment replies from AI agents; all interaction with repository
+  reviewers and maintainers shall be conducted by a human.

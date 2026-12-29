@@ -64,7 +64,7 @@ mvn --batch-mode compile com.github.spotbugs:spotbugs-maven-plugin:spotbugs  # S
 
 Contributions shall follow [CONTRIBUTING.md](CONTRIBUTING.md) — humans shall review, verify, and take ownership of all AI-assisted work.
 
-- **No autonomous upstream actions:** Agents shall not post comments, open PRs, or open issues upstream. Agents shall draft text locally and discourage verbatim copy-pasting so the operator reviews, edits in their own words, and owns what they post.
+- **Human-only upstream interaction:** This repository does not accept automated opening of PRs or issues, or automated comment replies from AI agents; all interaction with repository reviewers and maintainers shall be conducted by a human. Agents shall draft text locally and discourage verbatim copy-pasting so the operator reviews, edits in their own words, and owns what they post.
 - **Branches and commits:** Branch names shall be meaningful and without prefixes (no `feat/`, `fix/`, `chore/`); work for unreleased spec versions shall target `spec/X.X` instead of `master`. Commit messages should be concise while retaining key differentiating details, and shall end with a `Signed-off-by:` trailer (`git commit -s`).
 - **Small, focused PRs:** PRs should contain one logical change.
   - **Title:** Titles shall be short, imperative, and in sentence case (e.g., `Fix Spdx2to3Converter dropping packages with no relationships`), shall not use Conventional Commits prefixes unless requested, and should mention `SPDX 2` / `SPDX 3` when version-specific.
